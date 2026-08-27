@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Unblocked Games</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <header>
+    <h1>Unblocked Games</h1>
+    <p class="subtitle">Select a game from the list to play. Games are stored as iframes in data/games.json.</p>
+  </header>
+
+  <main class="container">
+    <aside class="games-list" id="gamesList">
+      <!-- games will be injected here -->
+    </aside>
+
+    <section class="play-area">
+      <div class="game-info" id="gameInfo">Choose a game to start</div>
+      <div class="iframe-wrap">
+        <iframe id="gameFrame" src="" title="Game frame" sandbox="allow-scripts allow-same-origin" frameborder="0"></iframe>
+      </div>
+    </section>
+  </main>
+
+  <script src="/js/app.js"></script>
+</body>
+</html>

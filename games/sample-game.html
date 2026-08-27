@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Sample Game</title>
+  <style>
+    html,body{height:100%;margin:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,#031424,#042034);color:#fff;font-family:system-ui,Segoe UI,Roboto}
+    #box{width:40px;height:40px;background:#06b6d4;position:relative}
+    .area{width:90vw;height:70vh;border:6px solid rgba(255,255,255,0.03);display:flex;align-items:center;justify-content:center}
+    p.instr{color:rgba(255,255,255,0.7);font-size:0.9rem}
+  </style>
+</head>
+<body>
+  <div>
+    <div class="area">
+      <div id="box" tabindex="0"></div>
+    </div>
+    <p class="instr">Use arrow keys to move the cyan box. This is a tiny demo included so the iframe shows a working game.</p>
+  </div>
+
+  <script>
+    const box = document.getElementById('box');
+    let x=0,y=0;
+    function update(){
+      box.style.transform = `translate(${x}px, ${y}px)`;
+    }
+    window.addEventListener('keydown', e => {
+      const step = 10;
+      if(e.key === 'ArrowLeft') x -= step;
+      if(e.key === 'ArrowRight') x += step;
+      if(e.key === 'ArrowUp') y -= step;
+      if(e.key === 'ArrowDown') y += step;
+      update();
+    });
+    // make focusable so arrow keys work in some browsers
+    box.focus();
+  </script>
+</body>
+</html>

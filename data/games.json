@@ -1,0 +1,16 @@
+[
+  {
+    "id": "sample-local",
+    "title": "Sample: Move the Box",
+    "description": "A tiny local demo game included in this repo.",
+    "src": "/games/sample-game.html",
+    "allow": "allow-scripts allow-same-origin"
+  },
+  {
+    "id": "placeholder-external",
+    "title": "External: 2048 (placeholder)",
+    "description": "Example external game entry — may be blocked by X-Frame-Options on some hosts.",
+    "src": "https://play2048.co/",
+    "allow": "allow-scripts allow-same-origin"
+  }
+]
