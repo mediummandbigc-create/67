@@ -12,5 +12,14 @@
     "description": "Example external game entry — may be blocked by X-Frame-Options on some hosts.",
     "src": "https://play2048.co/",
     "allow": "allow-scripts allow-same-origin"
+  },
+  {
+    "id": "snow-rider-3d",
+    "title": "Snow Rider 3D",
+    "description": "Hooda Math - Snow Rider 3D",
+    "src": "https://www.hoodamath.com/mobile/games/snow-rider-3d/game.html?nocheckorient=1",
+    "allow": "allow-scripts allow-same-origin",
+    "allowFeatures": "autoplay; fullscreen",
+    "scrolling": "no"
   }
 ]

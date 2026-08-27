@@ -31,19 +31,30 @@
 
   function loadGame(g){
     info.textContent = g.title + (g.description ? ' — '+g.description : '');
-    // Set iframe attributes
+    // Set iframe src
     frame.src = g.src;
-    // optional: adjust sandboxing based on game entry
-    if(g.allow){
-      frame.setAttribute('sandbox', g.allow);
+    // sandbox: support both `sandbox` (new) and `allow` (legacy in our JSON meaning sandbox)
+    const sandboxVal = g.sandbox ?? g.allow ?? 'allow-scripts allow-same-origin';
+    frame.setAttribute('sandbox', sandboxVal);
+    // allowFeatures: set the iframe "allow" attribute for feature policy (e.g., "autoplay; fullscreen")
+    if(g.allowFeatures){
+      frame.setAttribute('allow', g.allowFeatures);
+    } else if(g.allowFeature){
+      // historic typo support
+      frame.setAttribute('allow', g.allowFeature);
     } else {
-      frame.setAttribute('sandbox', 'allow-scripts allow-same-origin');
+      frame.removeAttribute('allow');
     }
+    // optional: scrolling
+    if(g.scrolling)
+      frame.setAttribute('scrolling', g.scrolling);
+    else
+      frame.removeAttribute('scrolling');
   }
 
   // simple html escaper
   function escapeHtml(s){
-    return String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+    return String(s).replace(/[&<>\"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   }
 
   await loadGames();
